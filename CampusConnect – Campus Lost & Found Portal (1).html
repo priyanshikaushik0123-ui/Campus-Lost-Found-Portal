@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusConnect – Campus Lost &amp; Found Portal</title>
+<style>
+:root{--nav:#f7c600;--navtext:#2a2200;--bg:#fffaf0;--card:#fff;--text:#2a2200;--muted:#6e6339;--accent:#2a2200;--accent2:#4a3d00;--line:#ecdfb0;--ok:#1f8a5b;--warn:#b86a12;--on:#ffd633;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#17130a;--card:#241e0e;--text:#fdf3cf;--muted:#c9b97a;--accent:#ffd633;--accent2:#ffe27a;--line:#4a3f17;--on:#2a2200;--ok:#4cc790;--warn:#e6a04e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#17130a;--card:#241e0e;--text:#fdf3cf;--muted:#c9b97a;--accent:#ffd633;--accent2:#ffe27a;--line:#4a3f17;--on:#2a2200;--ok:#4cc790;--warn:#e6a04e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:10}
+header{background:var(--nav);position:sticky;top:env(safe-area-inset-top,0px);z-index:11}
+.bar{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{color:var(--navtext);font-weight:800;font-size:22px;text-decoration:none}
+nav a{color:var(--navtext);text-decoration:none;margin-left:4px;padding:6px 14px;border-radius:99px;font-size:15px;font-weight:600}
+nav a.on{background:var(--navtext);color:#ffd633}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffb84d;outline-offset:2px}
+.hero{background:linear-gradient(135deg,#ffe066,#f7c600);color:#2a2200;text-align:left;padding:72px max(20px,calc((100% - 1060px)/2));border-bottom:6px solid #2a2200}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,5vw,40px)}
+.hero p{margin:0 0 22px}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+h2{margin:0 0 16px;font-size:24px}
+.btn{background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:10px 20px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--accent2)}
+.btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.sm{padding:5px 12px;font-size:14px}
+.hero .btn{margin:0 12px 8px 0;background:#2a2200;color:#ffd633}.hero p{font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid #f7c600;border-radius:6px;padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.item h3{margin:0 0 4px;font-size:18px}
+.item p{margin:2px 0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin-right:6px}
+.tag.Lost{background:#fde7e3;color:#a5301f}.tag.Found{background:#dff3e8;color:#17653f}
+.tag.Open{background:#fff0b3;color:#6b5200}.tag.Resolved{background:#e3e6ee;color:#4a5370}
+form{display:grid;gap:14px;max-width:620px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--text);width:100%}
+.err{color:#c0392b;font-size:13px;font-weight:400;min-height:0}
+.ok{background:#dff3e8;color:#17653f;border-radius:8px;padding:12px 16px;margin-bottom:16px}
+.muted{color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat b{display:block;font-size:28px}
+.row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.row span:first-child{width:150px;flex:none}
+.bar-t{flex:1;background:var(--line);border-radius:4px;height:12px}
+.bar-t i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.score{font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#home">CampusConnect</a>
+<nav><a href="#home" data-r="home">Home</a><a href="#lost" data-r="lost">Lost</a><a href="#found" data-r="found">Found</a><a href="#search" data-r="search">Search</a><a href="#dashboard" data-r="dashboard">Dashboard</a></nav></div></header>
+<div id="app"></div>
+<script>
+var KEY="campus_lf_records_v1";
+var SEED=[{record_id:"F001",record_type:"Found",item_name:"Blue water bottle",category:"Bottle",colour:"Blue",location:"Central Library",date:"2026-10-16",description:"Campus help desk",contact:"8920907187",status:"Open"}];
+var records=load();
+function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return SEED.slice()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function genId(type){var n=1;records.forEach(function(r){if(r.record_type===type)n++});return(type==="Lost"?"L":"F")+String(n).padStart(3,"0")}
+
+/* Match score – same rules as calculate_match_score() in the Python code (0 to 5) */
+function score(l,f){
+ var s=0,lw=l.item_name.toLowerCase().split(/\s+/),fw=f.item_name.toLowerCase().split(/\s+/);
+ if(lw.some(function(w){return w&&fw.indexOf(w)>-1}))s+=2;
+ if(l.category.trim().toLowerCase()===f.category.trim().toLowerCase())s+=1;
+ function part(a,b){a=a.trim().toLowerCase();b=b.trim().toLowerCase();return a===b||b.indexOf(a)>-1||a.indexOf(b)>-1}
+ if(part(l.colour,f.colour))s+=1;
+ if(part(l.location,f.location))s+=1;
+ return s}
+function matches(lost){
+ return records.filter(function(r){return r.record_type==="Found"&&r.status==="Open"})
+  .map(function(f){return{s:score(lost,f),f:f}}).filter(function(m){return m.s>=2}).sort(function(a,b){return b.s-a.s})}
+
+function card(r){return '<div class="card item"><h3>'+esc(r.item_name)+'</h3><p><span class="tag '+r.record_type+'">'+r.record_type+'</span><span class="tag '+r.status+'">'+r.status+'</span></p><p>'+esc(r.category)+' · '+esc(r.colour)+'</p><p>'+esc(r.location)+' · '+esc(r.date)+'</p><p>ID '+r.record_id+' · Contact: '+esc(r.contact)+'</p></div>'}
+function matchHtml(list){
+ if(!list.length)return'<p class="muted">No strong matches found yet. Check back later as new found items are logged.</p>';
+ return list.map(function(m){var i=m.f;return'<div class="card item"><h3>['+i.record_id+'] '+esc(i.item_name)+'</h3><p>Category: '+esc(i.category)+' · Colour: '+esc(i.colour)+'</p><p>Location: '+esc(i.location)+' · Date: '+esc(i.date)+'</p><p>Contact: '+esc(i.contact)+'</p><p class="score">Match score: '+m.s+'/5</p></div>'}).join("")+'<p class="muted">Matches are rule-based suggestions; ownership must be verified before handover.</p>'}
+
+/* Pages */
+function home(){
+ var recent=records.slice().reverse().slice(0,6);
+ return'<section class="hero"><h1>Campus Lost &amp; Found Portal</h1><p>Lost something? Let’s help you find it!</p><a class="btn" href="#lost">Report Lost Item</a><a class="btn" href="#found">Report Found Item</a></section><main><h2>Recently Reported Items</h2>'+(recent.length?'<div class="grid">'+recent.map(card).join("")+'</div>':'<p>No items reported yet.</p>')+'</main>'}
+
+function formPage(type){
+ var lost=type==="Lost";
+ return'<main><h2>Report a '+type+' Item</h2><div id="out"></div><form id="f" novalidate>'+
+ fld("item_name","Item name","text")+fld("category","Category (e.g., Bottle, Electronics, ID Card, Bag, Keys)","text")+fld("colour","Colour","text")+
+ fld("location",lost?"Last-seen location":"Location found","text")+fld("date","Date "+type.toLowerCase(),"date")+
+ '<label>Description (optional)<textarea name="description" rows="3"></textarea></label>'+
+ fld("contact","Contact details (Phone / Email / Help Desk)","text")+
+ '<div><button class="btn" type="submit">Submit '+type+' report</button></div></form></main>'}
+function fld(n,l,t){return'<label>'+l+'<input name="'+n+'" type="'+t+'"><span class="err" data-e="'+n+'"></span></label>'}
+
+function bindForm(type){
+ var f=document.getElementById("f");
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var d={},ok=true;
+  ["item_name","category","colour","location","date","contact"].forEach(function(k){
+   var v=f.elements[k].value.trim(),er=f.querySelector('[data-e="'+k+'"]');er.textContent="";
+   if(!v){er.textContent="This field is required and cannot be blank.";ok=false}
+   else if(k==="date"&&(!/^\d{4}-\d{2}-\d{2}$/.test(v)||isNaN(Date.parse(v)))){er.textContent="Invalid date. Use YYYY-MM-DD (e.g., 2026-10-16).";ok=false}
+   d[k]=v});
+  if(!ok)return;
+  d.description=f.elements.description.value.trim()||"No additional description";
+  d.record_id=genId(type);d.record_type=type;d.status="Open";
+  records.push(d);save();
+  var h='<div class="ok">SUCCESS: '+type+'-item report saved. Record ID: <b>'+d.record_id+'</b></div>';
+  if(type==="Lost")h+='<h2>Possible Found-item matches</h2>'+matchHtml(matches(d));
+  document.getElementById("out").innerHTML=h;f.reset();window.scrollTo(0,0)})}
+
+function searchPage(){
+ return'<main><h2>Search Records</h2><div class="two"><div class="card"><h3>Search by keyword</h3><p class="muted">Matches item name, category, colour or location.</p><form id="sf" novalidate><label>Search keyword<input name="q" type="text"><span class="err" data-e="q"></span></label><div><button class="btn" type="submit">Search records</button></div></form></div>'+
+ '<div class="card"><h3>Find possible matches</h3><p class="muted">Compare a lost item against open Found items.</p><form id="mf" novalidate><label>Lost item name<input name="item_name" type="text"><span class="err" data-e="item_name"></span></label><label>Category (optional)<input name="category" type="text"></label><label>Colour (optional)<input name="colour" type="text"></label><label>Last-seen location (optional)<input name="location" type="text"></label><div><button class="btn" type="submit">Find matches</button></div></form></div></div><div id="res"></div></main>'}
+function bindSearch(){
+ var res=document.getElementById("res");
+ document.getElementById("sf").addEventListener("submit",function(e){
+  e.preventDefault();var q=this.elements.q.value.trim().toLowerCase(),er=this.querySelector(".err");er.textContent="";
+  if(!q){er.textContent="This field is required and cannot be blank.";return}
+  var r=records.filter(function(x){return[x.item_name,x.category,x.colour,x.location].some(function(v){return v.toLowerCase().indexOf(q)>-1})});
+  res.innerHTML='<h2>Matching records found: '+r.length+'</h2><div class="grid">'+r.map(card).join("")+'</div>'});
+ document.getElementById("mf").addEventListener("submit",function(e){
+  e.preventDefault();var el=this.elements,er=this.querySelector(".err");er.textContent="";
+  if(!el.item_name.value.trim()){er.textContent="This field is required and cannot be blank.";return}
+  var t={item_name:el.item_name.value.trim(),category:el.category.value,colour:el.colour.value,location:el.location.value};
+  var open=records.filter(function(r){return r.record_type==="Found"&&r.status==="Open"});
+  if(!open.length){res.innerHTML='<p>No open Found-item records available to compare.</p>';return}
+  var m=matches(t);
+  res.innerHTML='<h2>Possible matches found: '+m.length+'</h2><p class="muted">Search: lost item = “'+esc(t.item_name)+'”</p>'+matchHtml(m)})}
+
+function dashboard(){
+ var lost=records.filter(function(r){return r.record_type==="Lost"}).length,found=records.length-lost;
+ var res=records.filter(function(r){return r.status==="Resolved"}).length;
+ var rate=records.length?(res/records.length*100).toFixed(1):"0.0";
+ function dist(key){var c={};records.forEach(function(r){var k=r[key].trim().replace(/\w\S*/g,function(w){return w[0].toUpperCase()+w.slice(1).toLowerCase()});c[k]=(c[k]||0)+1});
+  var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]});
+  if(!ks.length)return'<p class="muted">No data yet.</p>';
+  return ks.map(function(k){var p=c[k]/records.length*100;return'<div class="row"><span>'+esc(k)+'</span><span class="bar-t"><i style="width:'+p+'%"></i></span><span>'+c[k]+' ('+p.toFixed(1)+'%)</span></div>'}).join("")}
+ var rows=records.map(function(r){return'<tr><td>'+r.record_id+'</td><td><span class="tag '+r.record_type+'">'+r.record_type+'</span></td><td>'+esc(r.item_name)+'</td><td>'+esc(r.category)+'</td><td>'+esc(r.colour)+'</td><td>'+esc(r.location)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.contact)+'</td><td><span class="tag '+r.status+'">'+r.status+'</span></td><td>'+(r.status==="Open"?'<button class="btn sm" data-res="'+r.record_id+'">Mark resolved</button>':'')+'</td></tr>'}).join("");
+ return'<main><h2>Dashboard</h2><div class="stats"><div class="card stat"><b>'+records.length+'</b>Total records</div><div class="card stat"><b>'+lost+'</b>Lost</div><div class="card stat"><b>'+found+'</b>Found</div><div class="card stat"><b>'+res+'</b>Resolved ('+rate+'%)</div></div>'+
+ '<div class="two"><div class="card"><h3>Category breakdown</h3>'+dist("category")+'</div><div class="card"><h3>Location hotspots</h3>'+dist("location")+'</div></div>'+
+ '<h2>All reports</h2><div class="card scroll"><table><thead><tr><th>ID</th><th>Type</th><th>Item name</th><th>Category</th><th>Colour</th><th>Location</th><th>Date</th><th>Contact</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></main>'}
+
+function route(){
+ var r=(location.hash||"#home").slice(1);if(["home","lost","found","search","dashboard"].indexOf(r)<0)r="home";
+ var app=document.getElementById("app");
+ app.innerHTML=r==="home"?home():r==="lost"?formPage("Lost"):r==="found"?formPage("Found"):r==="search"?searchPage():dashboard();
+ document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});
+ if(r==="lost")bindForm("Lost");if(r==="found")bindForm("Found");if(r==="search")bindSearch();
+ if(r==="dashboard")app.querySelectorAll("[data-res]").forEach(function(b){b.addEventListener("click",function(){
+  records.forEach(function(x){if(x.record_id===b.dataset.res)x.status="Resolved"});save();route()})});
+ window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
